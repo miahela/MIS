@@ -16,7 +16,8 @@ class MyApp extends StatefulWidget {
 class _MyAppState extends State<MyApp> {
   void _iWasTapped() {
     setState(() {
-      _questionIndex += 1;
+      // Start over after the last question.
+      _questionIndex = (_questionIndex + 1) % questions.length;
     });
   }
 

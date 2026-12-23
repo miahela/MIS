@@ -29,3 +29,6 @@ env/
 .flutter-plugins-dependencies
 flutter_export_environment.sh
 local.properties
+.dart_tool/
+.packages
+build/

@@ -147,7 +147,7 @@ class TodoListState extends State<TodoList> {
     final DateTime selected = await showDatePicker(
       context: context,
       firstDate: DateTime(2010),
-      lastDate: DateTime(2025),
+      lastDate: DateTime(2100),
       initialDate: sDate,
       selectableDayPredicate: (DateTime val) {
         String sanitized = sanitizeDateTime(val);
@@ -173,7 +173,7 @@ class TodoListState extends State<TodoList> {
       context: context,
       initialDate: selectedDate,
       firstDate: DateTime(2010),
-      lastDate: DateTime(2025),
+      lastDate: DateTime(2100),
     );
     if (selected != null && selected != selectedDate)
       setState(() {

@@ -9,6 +9,8 @@ import 'package:timezone/timezone.dart' as tz;
 import 'package:flutter_native_timezone/flutter_native_timezone.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+const apiKey = String.fromEnvironment('GOOGLE_MAPS_API_KEY');
+
 class MapUtils {
   MapUtils._();
 
@@ -55,8 +57,7 @@ class _MapAppState extends State<MapApp> {
         FlutterMap(
           options: MapOptions(
             onTap: (p) async {
-              location = await Geocoder.google(
-                      'REPLACE_WITH_GOOGLE_MAPS_API_KEY')
+              location = await Geocoder.google(apiKey)
                   .findAddressesFromCoordinates(
                       new Coordinates(p.latitude, p.longitude));
 
@@ -229,7 +230,7 @@ class TodoListState extends State<TodoList> {
     final DateTime selected = await showDatePicker(
       context: context,
       firstDate: DateTime(2010),
-      lastDate: DateTime(2025),
+      lastDate: DateTime(2100),
       initialDate: sDate,
       selectableDayPredicate: (DateTime val) {
         String sanitized = sanitizeDateTime(val);
@@ -257,7 +258,7 @@ class TodoListState extends State<TodoList> {
       context: context,
       initialDate: selectedDate,
       firstDate: DateTime(2010),
-      lastDate: DateTime(2025),
+      lastDate: DateTime(2100),
     );
     if (selected != null && selected != selectedDate)
       setState(() {
